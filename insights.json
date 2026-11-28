@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-11-27 23:33:42 UTC",
+ "fetched_at": "2026-11-28 22:11:14 UTC",
  "account": {
   "id": "17841480826121317",
-  "followers_count": 101,
+  "followers_count": 100,
   "follows_count": 142,
   "media_count": 1,
   "username": "haesoltax.note"
@@ -16,11 +16,11 @@
     "values": [
      {
       "value": 0,
-      "end_time": "2026-11-26T08:00:00+0000"
+      "end_time": "2026-11-27T08:00:00+0000"
      },
      {
       "value": 0,
-      "end_time": "2026-11-27T08:00:00+0000"
+      "end_time": "2026-11-28T08:00:00+0000"
      }
     ],
     "title": "도달",
@@ -32,12 +32,12 @@
     "period": "day",
     "values": [
      {
-      "value": 1,
-      "end_time": "2026-11-26T08:00:00+0000"
+      "value": 0,
+      "end_time": "2026-11-27T08:00:00+0000"
      },
      {
       "value": 0,
-      "end_time": "2026-11-27T08:00:00+0000"
+      "end_time": "2026-11-28T08:00:00+0000"
      }
     ],
     "title": "팔로워 수",
