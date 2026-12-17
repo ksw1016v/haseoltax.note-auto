@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16 22:40:44 UTC",
+ "fetched_at": "2026-12-17 19:48:33 UTC",
  "account": {
   "id": "17841480826121317",
   "followers_count": 103,
@@ -16,11 +16,11 @@
     "values": [
      {
       "value": 0,
-      "end_time": "2026-12-15T08:00:00+0000"
+      "end_time": "2026-12-16T08:00:00+0000"
      },
      {
       "value": 0,
-      "end_time": "2026-12-16T08:00:00+0000"
+      "end_time": "2026-12-17T08:00:00+0000"
      }
     ],
     "title": "도달",
@@ -33,15 +33,15 @@
     "values": [
      {
       "value": 0,
-      "end_time": "2026-12-15T08:00:00+0000"
+      "end_time": "2026-12-16T08:00:00+0000"
      },
      {
       "value": 0,
-      "end_time": "2026-12-16T08:00:00+0000"
+      "end_time": "2026-12-17T08:00:00+0000"
      }
     ],
     "title": "팔로워 수",
-    "description": "이 프로필을 팔로우하는 고유 계정의 총 수입니다"
+    "description": "The number of Instagram accounts that followed you on each day."
    }
   ]
  },
