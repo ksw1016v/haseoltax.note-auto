@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-24 20:43:31 UTC",
+ "fetched_at": "2026-12-25 20:40:06 UTC",
  "account": {
   "id": "17841480826121317",
-  "followers_count": 100,
+  "followers_count": 101,
   "follows_count": 142,
   "media_count": 1,
   "username": "haesoltax.note"
@@ -16,11 +16,11 @@
     "values": [
      {
       "value": 0,
-      "end_time": "2026-12-23T08:00:00+0000"
+      "end_time": "2026-12-24T08:00:00+0000"
      },
      {
       "value": 0,
-      "end_time": "2026-12-24T08:00:00+0000"
+      "end_time": "2026-12-25T08:00:00+0000"
      }
     ],
     "title": "도달",
@@ -33,11 +33,11 @@
     "values": [
      {
       "value": 0,
-      "end_time": "2026-12-23T08:00:00+0000"
+      "end_time": "2026-12-24T08:00:00+0000"
      },
      {
       "value": 0,
-      "end_time": "2026-12-24T08:00:00+0000"
+      "end_time": "2026-12-25T08:00:00+0000"
      }
     ],
     "title": "팔로워 수",
@@ -54,7 +54,7 @@
     "title": "프로필 방문",
     "description": "사람들이 회원님의 프로필을 방문한 횟수.",
     "total_value": {
-     "value": 1
+     "value": 0
     }
    },
    {
