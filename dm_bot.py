@@ -69,7 +69,7 @@ def main():
             if now - ts > datetime.timedelta(days=6, hours=20):
                 continue
             _, dm_err = send_dm(c["id"], dm["message"])
-            reply = random.choice(dm["replies"]) if not dm_err else "댓글 감사합니다 🌲 가이드는 곧 DM으로 보내드릴게요!"
+            reply = random.choice(dm["replies"]) if not dm_err else "댓글 감사합니다 📒 안내는 곧 DM으로 보내드릴게요!"
             _, rp_err = safe("POST", f"{c['id']}/replies", message=reply)
             rec = {"media": media_id, "folder": folder, "dm": "fail" if dm_err else "ok", "reply": "fail" if rp_err else "ok",
                    "at": time.strftime("%Y-%m-%d %H:%M:%S")}

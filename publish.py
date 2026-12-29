@@ -41,7 +41,10 @@ def next_reel():
     for d in sorted((ROOT / "reels").iterdir() if (ROOT / "reels").exists() else []):
         if d.is_dir() and d.name not in done and (d / "ep.json").exists():
             ep = json.loads((d / "ep.json").read_text(encoding="utf-8"))
-            if not ((d / "reel.mp4").exists() or ep.get("video_url")):
+            if ep.get("type") == "carousel":
+                if not ep.get("slides"):
+                    continue
+            elif not ((d / "reel.mp4").exists() or ep.get("video_url")):
                 continue
             if ep.get("hold"):
                 continue  # 보류 중인 편은 건너뜀
@@ -101,6 +104,32 @@ def wait_ready(cid, tries=72):
     raise SystemExit(f"컨테이너 {cid} 준비 시간 초과")
 
 
+def create_image(base, rel):
+    """캐러셀 한 장. jsDelivr 가 못 주면 GitHub raw 로 다시 시도."""
+    last = None
+    for i, b in enumerate(t for t in (base, base, raw_base(base)) if t):
+        if i:
+            time.sleep(15)
+        try:
+            return call("POST", f"{IG_USER_ID}/media", image_url=f"{b}/{rel}", is_carousel_item="true")["id"]
+        except SystemExit as e:
+            last = e
+            if "9004" not in str(e) and "2207052" not in str(e):
+                raise
+    raise last
+
+
+def build_carousel(base, rel, ep):
+    kids = []
+    for f in ep["slides"]:
+        cid = create_image(base, f"{rel}/{f}")
+        wait_ready(cid)
+        kids.append(cid)
+    cid = call("POST", f"{IG_USER_ID}/media", media_type="CAROUSEL", children=",".join(kids), caption=ep["caption"])["id"]
+    wait_ready(cid)
+    return cid
+
+
 def post_reel(folder):
     folder = pathlib.Path(folder)
     rel = folder.resolve().relative_to(ROOT).as_posix()
@@ -115,12 +144,15 @@ def post_reel(folder):
     else:
         extra = {"thumb_offset": str(ep.get("thumb_ms", 1500))}
     if os.environ.get("DRY_RUN"):
+        if ep.get("type") == "carousel":
+            print("DRY RUN carousel", [f"{base}/{rel}/{f}" for f in ep["slides"]], ep["caption"][:80], sep="\n")
+            return
         print("DRY RUN", ep.get("video_url") or f"{base}/{rel}/reel.mp4", ep["caption"][:80], sep="\n")
         return
     if not IG_USER_ID:
         raise SystemExit("IG_USER_ID 가 비어 있어요 (config.json 의 ig_user_id)")
     print("계정:", call("GET", IG_USER_ID, fields="username").get("username"))
-    for attempt in range(3):  # CDN이 방금 올린 영상을 아직 못 줄 때가 있어 1분 간격 3번
+    for attempt in (range(0) if ep.get("type") == "carousel" else range(3)):  # CDN이 방금 올린 영상을 아직 못 줄 때가 있어 1분 간격 3번
         cid = create_media(base, f"{rel}/reel.mp4", video_url=ep.get("video_url"), media_type="REELS", caption=ep["caption"], share_to_feed="true", **extra)
         try:
             wait_ready(cid)
@@ -130,8 +162,10 @@ def post_reel(folder):
             if attempt == 2:
                 raise
             time.sleep(60)
+    if ep.get("type") == "carousel":
+        cid = build_carousel(base, rel, ep)
     res = call("POST", f"{IG_USER_ID}/media_publish", creation_id=cid)
-    print("릴스 게시 완료 media id:", res["id"])
+    print("게시 완료 media id:", res["id"])
     st = load_state()
     st.setdefault("published", []).append(folder.name)
     if ep.get("dm"):
