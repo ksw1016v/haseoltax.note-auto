@@ -1,7 +1,7 @@
 name: dm
 
 # 댓글 키워드 → 자동 대댓글 + DM. DM이 걸린 편을 올리면 시작해서 5분마다 확인,
-# 약 5시간 50분 돌고 스스로 다시 시작하며 마지막 편을 올린 뒤 3일까지 이어감
+# 약 5시간 50분 돌고 스스로 다시 시작하며 마지막 편을 올린 뒤 10일까지 이어감
 on:
   workflow_dispatch:
     inputs:
@@ -41,7 +41,7 @@ jobs:
           end=$(( $(date +%s) + 350*60 ))
           while [ $(date +%s) -lt $end ]; do
             git pull -q --rebase origin main || true
-            if [ "$(python3 dm_active.py)" != "1" ]; then echo "3일 안에 올린 DM 편이 없어 종료"; exit 0; fi
+            if [ "$(python3 dm_active.py)" != "1" ]; then echo "10일 안에 올린 DM 편이 없어 종료"; exit 0; fi
             python3 dm_bot.py || echo "::warning::이번 확인 실패, 5분 뒤 다시"
             save
             sleep 300
