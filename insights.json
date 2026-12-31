@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-30 21:28:43 UTC",
+ "fetched_at": "2026-12-31 21:26:53 UTC",
  "account": {
   "id": "17841480826121317",
   "followers_count": 103,
-  "follows_count": 141,
+  "follows_count": 143,
   "media_count": 2,
   "username": "haesoltax.note"
  },
@@ -15,12 +15,12 @@
     "period": "day",
     "values": [
      {
-      "value": 16,
-      "end_time": "2026-12-29T08:00:00+0000"
-     },
-     {
       "value": 3,
       "end_time": "2026-12-30T08:00:00+0000"
+     },
+     {
+      "value": 0,
+      "end_time": "2026-12-31T08:00:00+0000"
      }
     ],
     "title": "도달",
@@ -32,12 +32,12 @@
     "period": "day",
     "values": [
      {
-      "value": 3,
-      "end_time": "2026-12-29T08:00:00+0000"
+      "value": 0,
+      "end_time": "2026-12-30T08:00:00+0000"
      },
      {
       "value": 0,
-      "end_time": "2026-12-30T08:00:00+0000"
+      "end_time": "2026-12-31T08:00:00+0000"
      }
     ],
     "title": "팔로워 수",
@@ -54,7 +54,7 @@
     "title": "프로필 방문",
     "description": "사람들이 회원님의 프로필을 방문한 횟수.",
     "total_value": {
-     "value": 7
+     "value": 2
     }
    },
    {
@@ -74,7 +74,7 @@
     "title": "참여한 계정",
     "description": "광고를 포함하여 회원님의 콘텐츠에 반응을 보인 계정 수. 콘텐츠에는 게시물, 스토리, 릴스, 동영상 및 라이브 방송이 포함되며, 반응에는 좋아요, 저장, 댓글, 공유 또는 답장 등의 활동이 포함됩니다. 이 지표는 추산치이며 개발 중입니다.",
     "total_value": {
-     "value": 4
+     "value": 0
     }
    },
    {
@@ -84,7 +84,7 @@
     "title": "콘텐츠 상호 작용",
     "description": "홍보 콘텐츠의 모든 반응을 포함하여 게시물 반응, 스토리 반응, 릴스 반응, 동영상 반응 및 라이브 방송 반응의 총 수.",
     "total_value": {
-     "value": 11
+     "value": 0
     }
    },
    {
@@ -94,7 +94,7 @@
     "title": "조회수",
     "description": "콘텐츠가 재생되거나 표시된 횟수. 콘텐츠에는 릴스, 게시물, 스토리가 포함됩니다.",
     "total_value": {
-     "value": 48
+     "value": 8
     }
    },
    {
@@ -104,7 +104,7 @@
     "title": "도달한 계정",
     "description": "광고를 포함하여 회원님의 콘텐츠를 1회 이상 조회한 고유 계정 수. 콘텐츠에는 게시물, 스토리, 릴스, 동영상 및 라이브 방송이 포함됩니다. 도달은 같은 계정에서 콘텐츠를 여러 번 본 횟수까지 집계하는 노출과는 다른 개념입니다. 이 지표는 추산치이며 개발 중입니다.",
     "total_value": {
-     "value": 18
+     "value": 3
     }
    }
   ]
@@ -139,7 +139,7 @@
    "shares": 0,
    "total_interactions": 8,
    "views": 208,
-   "ig_reels_avg_watch_time": 14870
+   "ig_reels_avg_watch_time": 14791
   }
  ]
 }
